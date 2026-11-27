@@ -76,6 +76,10 @@
       - Awards / status go at the end of the venue line in <strong>: <strong>Oral</strong>, <strong>1st place</strong>
       - Delete the whole <ul class="links …"> if there is no link.
       - Update the count beside the group heading.
+      - With a figure: make a 4:3 image (assets/img/research/pub-<id>.webp, 480 x 360), add "has-thumb"
+        to the <li>, put <img class="thumb" …> first and wrap the rest in a <div> (copy a paper below
+        that has one). If the image comes from another paper or the research statement, end the <div>
+        with <p class="paper__credit">…</p>.
 
       <li class="paper" id="ren2027topic">
         <h3 class="paper__title">Paper Title</h3>
@@ -93,7 +97,7 @@
         <p class="meta">10 papers <span aria-hidden="true">·</span> 2023–2026</p>
       </div>
       <!-- CONFERENCE & WORKSHOP PAPERS: newest first. Copy an <li class="paper"> … </li> block to add one. -->
-      <ol class="papers" role="list">
+      <ol class="papers papers--aligned" role="list">
         <li class="paper" id="ren2026trust">
           <h3 class="paper__title">Can You Trust Your Model? Constructing Uncertainty Approximations Guaranteeing Validity of Glioma Segmentation Explanations</h3>
           <p class="paper__authors"><span class="me">Ren, T.</span>*, Low, D.*, Xiang, R.†, Jaengprajak, P.†, Heras&nbsp;Rivera, J., Olson, R., Ruzevick, J., Kurt, M.</p>
@@ -102,37 +106,54 @@
             <li><a href="https://openreview.net/forum?id=hRI2nP8BuO">OpenReview<span class="visually-hidden">: Can You Trust Your Model?</span></a></li>
           </ul>
         </li>
-        <li class="paper" id="heras2026btreport">
-          <h3 class="paper__title">BTReport: A Framework for Brain Tumor Radiology Report Generation with Clinically Relevant Features</h3>
-          <p class="paper__authors">Heras&nbsp;Rivera, J.*, Chen, D.*, <span class="me">Ren, T.</span>, Low, D., Ruzevick, J., Ben&nbsp;Abacha, A., Santamaria-Pang, A., Kurt, M.</p>
-          <p class="paper__venue">Medical Imaging with Deep Learning (MIDL), 2026</p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://openreview.net/forum?id=ldnKG4OjD1">OpenReview<span class="visually-hidden">: BTReport</span></a></li>
-            <li><a href="https://proceedings.mlr.press/v315/heras-rivera26a.html">PMLR<span class="visually-hidden">: BTReport</span></a></li>
-            <li><a href="https://arxiv.org/abs/2602.16006">arXiv<span class="visually-hidden">: BTReport</span></a></li>
-            <li><a href="https://github.com/KurtLabUW/BTReport">Code<span class="visually-hidden">: BTReport</span></a></li>
-          </ul>
+        <li class="paper has-thumb" id="heras2026btreport">
+          <img class="thumb" src="assets/img/research/pub-heras2026btreport.webp" width="480" height="360" decoding="async"
+               alt="First two BTReport steps on black: a glioma segmentation in green, blue and red on axial MRI with metadata such as size 5.9 x 5.2 x 5.0 cm, and a midline-shift measurement comparing the ideal (green) and shifted (red) midlines, with a maximum shift of 10 mm.">
+          <div>
+            <h3 class="paper__title">BTReport: A Framework for Brain Tumor Radiology Report Generation with Clinically Relevant Features</h3>
+            <p class="paper__authors">Heras&nbsp;Rivera, J.*, Chen, D.*, <span class="me">Ren, T.</span>, Low, D., Ruzevick, J., Ben&nbsp;Abacha, A., Santamaria-Pang, A., Kurt, M.</p>
+            <p class="paper__venue">Medical Imaging with Deep Learning (MIDL), 2026</p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://openreview.net/forum?id=ldnKG4OjD1">OpenReview<span class="visually-hidden">: BTReport</span></a></li>
+              <li><a href="https://proceedings.mlr.press/v315/heras-rivera26a.html">PMLR<span class="visually-hidden">: BTReport</span></a></li>
+              <li><a href="https://arxiv.org/abs/2602.16006">arXiv<span class="visually-hidden">: BTReport</span></a></li>
+              <li><a href="https://github.com/KurtLabUW/BTReport">Code<span class="visually-hidden">: BTReport</span></a></li>
+            </ul>
+          </div>
         </li>
-        <li class="paper" id="ren2026adc">
-          <h3 class="paper__title">Bias Mitigation for Brain Age Prediction via Age Delta Correlation Loss</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span>, Kurt, M.</p>
-          <p class="paper__venue">IEEE International Symposium on Biomedical Imaging (ISBI), 2026</p>
+        <li class="paper has-thumb" id="ren2026adc">
+          <img class="thumb" src="assets/img/research/pub-ren2026adc.webp" width="480" height="360" decoding="async"
+               alt="Scatter plot of predicted age against chronological age with a fitted line flatter than the identity line: younger subjects are predicted older and older subjects younger (R² = 0.845, MAE = 3.916).">
+          <div>
+            <h3 class="paper__title">Bias Mitigation for Brain Age Prediction via Age Delta Correlation Loss</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span>, Kurt, M.</p>
+            <p class="paper__venue">IEEE International Symposium on Biomedical Imaging (ISBI), 2026</p>
+            <p class="paper__credit">Image from my research statement: the regression bias this loss corrects.</p>
+          </div>
         </li>
-        <li class="paper" id="ren2026shapley">
-          <h3 class="paper__title">Clinical Interpretability of Deep Learning Segmentation Through Shapley-Derived Agreement and Uncertainty Metrics</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span>*, Low, D.*, Jaengprajak, P., Heras&nbsp;Rivera, J., Ruzevick, J., Kurt, M.</p>
-          <p class="paper__venue">IEEE International Symposium on Biomedical Imaging (ISBI), 2026</p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://arxiv.org/abs/2512.07224">arXiv<span class="visually-hidden">: Clinical Interpretability of Deep Learning Segmentation</span></a></li>
-          </ul>
+        <li class="paper has-thumb" id="ren2026shapley">
+          <img class="thumb" src="assets/img/research/pub-ren2026shapley.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Pipeline from four tumor MRI contrasts to Shapley values, contrast rankings, agreement and uncertainty scores, and a clinician icon.">
+          <div>
+            <h3 class="paper__title">Clinical Interpretability of Deep Learning Segmentation Through Shapley-Derived Agreement and Uncertainty Metrics</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span>*, Low, D.*, Jaengprajak, P., Heras&nbsp;Rivera, J., Ruzevick, J., Kurt, M.</p>
+            <p class="paper__venue">IEEE International Symposium on Biomedical Imaging (ISBI), 2026</p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://arxiv.org/abs/2512.07224">arXiv<span class="visually-hidden">: Clinical Interpretability of Deep Learning Segmentation</span></a></li>
+            </ul>
+          </div>
         </li>
-        <li class="paper" id="ren2025xai">
-          <h3 class="paper__title">Here Comes the Explanation: A Shapley Perspective on Multi-contrast Medical Image Segmentation</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span>, Heras&nbsp;Rivera, J., Oswal, H., Pan, Y., Chopra, A., Ruzevick, J., Kurt, M.</p>
-          <p class="paper__venue">World Conference on eXplainable Artificial Intelligence (XAI), 2025</p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://arxiv.org/abs/2504.04645">arXiv<span class="visually-hidden">: Here Comes the Explanation</span></a></li>
-          </ul>
+        <li class="paper has-thumb" id="ren2025xai">
+          <img class="thumb" src="assets/img/research/pub-ren2025xai.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Violin plots of contrast-level Shapley values for a U-Net across five folds: t1c and t2f have the highest values, mostly 0.2 to 0.4, and t1n and t2w the lowest.">
+          <div>
+            <h3 class="paper__title">Here Comes the Explanation: A Shapley Perspective on Multi-contrast Medical Image Segmentation</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span>, Heras&nbsp;Rivera, J., Oswal, H., Pan, Y., Chopra, A., Ruzevick, J., Kurt, M.</p>
+            <p class="paper__venue">World Conference on eXplainable Artificial Intelligence (XAI), 2025</p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://arxiv.org/abs/2504.04645">arXiv<span class="visually-hidden">: Here Comes the Explanation</span></a></li>
+            </ul>
+          </div>
         </li>
         <li class="paper" id="heras2025mirasol">
           <h3 class="paper__title">Clinically-Informed Preprocessing Improves Stroke Segmentation in Low-Resource Settings</h3>
@@ -142,23 +163,32 @@
             <li><a href="https://arxiv.org/abs/2508.16004">arXiv<span class="visually-hidden">: Clinically-Informed Preprocessing Improves Stroke Segmentation</span></a></li>
           </ul>
         </li>
-        <li class="paper" id="ren2024isles">
-          <h3 class="paper__title">How We Won the ISLES’24 Challenge by Preprocessing</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span>*, Heras&nbsp;Rivera, J.*, Oswal, H.*, Pan, Y., Henry, W., Walters, S., Kurt, M.</p>
-          <p class="paper__venue">Stroke Workshop, MICCAI 2024 <span aria-hidden="true">·</span> <strong>ISLES’24 1st place</strong></p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://arxiv.org/abs/2505.18424">arXiv<span class="visually-hidden">: How We Won the ISLES’24 Challenge</span></a></li>
-            <li><a href="https://github.com/KurtLabUW/ISLES2024">Code<span class="visually-hidden">: How We Won the ISLES’24 Challenge</span></a></li>
-          </ul>
+        <li class="paper has-thumb" id="ren2024isles">
+          <img class="thumb" src="assets/img/research/pub-ren2024isles.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Two ISLES’24 stroke cases: non-contrast CT, relative Tmax perfusion map, ground-truth infarct in red on diffusion MRI, and Kurtlab’s (#1) predicted infarct in red.">
+          <div>
+            <h3 class="paper__title">How We Won the ISLES’24 Challenge by Preprocessing</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span>*, Heras&nbsp;Rivera, J.*, Oswal, H.*, Pan, Y., Henry, W., Walters, S., Kurt, M.</p>
+            <p class="paper__venue">Stroke Workshop, MICCAI 2024 <span aria-hidden="true">·</span> <strong>ISLES’24 1st place</strong></p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://arxiv.org/abs/2505.18424">arXiv<span class="visually-hidden">: How We Won the ISLES’24 Challenge</span></a></li>
+              <li><a href="https://github.com/KurtLabUW/ISLES2024">Code<span class="visually-hidden">: How We Won the ISLES’24 Challenge</span></a></li>
+            </ul>
+            <p class="paper__credit">Image adapted from Figure&nbsp;8 of the <a href="#isles2024consortium">ISLES’24 summary paper</a>.</p>
+          </div>
         </li>
-        <li class="paper" id="ren2024rediffinet">
-          <h3 class="paper__title">Re-DiffiNet: Modeling discrepancies loss in tumor segmentation using diffusion models</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span>*, Sharma, A.*, Heras&nbsp;Rivera, J., Rebala, H., Honey, E., Chopra, A., Ruzevick, J., Kurt, M.</p>
-          <p class="paper__venue">Medical Imaging with Deep Learning (MIDL), 2024 <span aria-hidden="true">·</span> <span class="nowrap">PMLR 250:1257–1266</span> <span aria-hidden="true">·</span> <strong>Oral</strong></p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://arxiv.org/abs/2402.07354">arXiv<span class="visually-hidden">: Re-DiffiNet</span></a></li>
-            <li><a href="https://github.com/KurtLabUW/Re-DiffiNet">Code<span class="visually-hidden">: Re-DiffiNet</span></a></li>
-          </ul>
+        <li class="paper has-thumb" id="ren2024rediffinet">
+          <img class="thumb" src="assets/img/research/pub-ren2024rediffinet.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Brain tumor MRI inputs (T1, T2, T1ce, Flair) above yellow tumor masks and color overlays predicted by a baseline U-Net and by Re-DiffiNet.">
+          <div>
+            <h3 class="paper__title">Re-DiffiNet: Modeling discrepancies loss in tumor segmentation using diffusion models</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span>*, Sharma, A.*, Heras&nbsp;Rivera, J., Rebala, H., Honey, E., Chopra, A., Ruzevick, J., Kurt, M.</p>
+            <p class="paper__venue">Medical Imaging with Deep Learning (MIDL), 2024 <span aria-hidden="true">·</span> <span class="nowrap">PMLR 250:1257–1266</span> <span aria-hidden="true">·</span> <strong>Oral</strong></p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://arxiv.org/abs/2402.07354">arXiv<span class="visually-hidden">: Re-DiffiNet</span></a></li>
+              <li><a href="https://github.com/KurtLabUW/Re-DiffiNet">Code<span class="visually-hidden">: Re-DiffiNet</span></a></li>
+            </ul>
+          </div>
         </li>
         <li class="paper" id="rivera2024glioma">
           <h3 class="paper__title">Improving Glioma Segmentation in Low-Resolution Domains with Transfer Learning</h3>
@@ -186,14 +216,18 @@
         <p class="meta">5 published <span aria-hidden="true">·</span> 1 under review</p>
       </div>
       <!-- JOURNAL ARTICLES: newest first. Copy an <li class="paper"> … </li> block to add one. -->
-      <ol class="papers" role="list">
-        <li class="paper" id="isles2024consortium">
-          <h3 class="paper__title">ISLES’24: Final Infarct Prediction with Multimodal Imaging and Clinical Data. Where Do We Stand?</h3>
-          <p class="paper__authors">de&nbsp;la&nbsp;Rosa, E., Su, R., Reyes, M., …, <span class="me">Ren, T.</span>, Heras&nbsp;Rivera, J., Kurt, M., …, Wiestler, B.†, Menze, B.† <span class="meta">(40 authors)</span></p>
-          <p class="paper__venue">Under review at Medical Image Analysis <span aria-hidden="true">·</span> challenge summary; our team ranked 1st</p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://arxiv.org/abs/2408.10966">arXiv<span class="visually-hidden">: ISLES’24: Final Infarct Prediction with Multimodal Imaging and Clinical Data</span></a></li>
-          </ul>
+      <ol class="papers papers--aligned" role="list">
+        <li class="paper has-thumb" id="isles2024consortium">
+          <img class="thumb" src="assets/img/research/pub-isles2024consortium.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Ground-truth final infarct and the predictions of the top three ISLES’24 teams, Kurtlab (#1), AMC-Axolotls (#2) and Ninjas (#3), for two test cases, with lesions in red on diffusion MRI.">
+          <div>
+            <h3 class="paper__title">ISLES’24: Final Infarct Prediction with Multimodal Imaging and Clinical Data. Where Do We Stand?</h3>
+            <p class="paper__authors">de&nbsp;la&nbsp;Rosa, E., Su, R., Reyes, M., …, <span class="me">Ren, T.</span>, Heras&nbsp;Rivera, J., Kurt, M., …, Wiestler, B.†, Menze, B.† <span class="meta">(40 authors)</span></p>
+            <p class="paper__venue">Under review at Medical Image Analysis <span aria-hidden="true">·</span> challenge summary; our team ranked 1st</p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://arxiv.org/abs/2408.10966">arXiv<span class="visually-hidden">: ISLES’24: Final Infarct Prediction with Multimodal Imaging and Clinical Data</span></a></li>
+            </ul>
+          </div>
         </li>
         <li class="paper" id="abderezaei2024chiari">
           <h3 class="paper__title">Increased Hindbrain Motion in Chiari I Malformation Patients Measured Through 3D Amplified MRI (3D aMRI)</h3>
@@ -245,14 +279,18 @@
       </div>
       <!-- PREPRINTS: newest first (venue line "arXiv preprint, 2026"). When one is accepted, move its
            <li class="paper"> to the right list above and update the counts beside the headings. -->
-      <ol class="papers" role="list">
-        <li class="paper" id="chopra2026sflnet">
-          <h3 class="paper__title">SFL-Net: Source-Factorized Latent Representation Learning for Multi-Contrast MRI to Tau-PET Synthesis</h3>
-          <p class="paper__authors">Chopra, A., Neher, C.†, <span class="me">Ren, T.</span>†, Heras&nbsp;Rivera, J., Jahanian, H., Kurt, M.</p>
-          <p class="paper__venue">arXiv preprint, 2026</p>
-          <ul class="links links--sm" role="list">
-            <li><a href="https://arxiv.org/abs/2602.22545">arXiv<span class="visually-hidden">: SFL-Net</span></a></li>
-          </ul>
+      <ol class="papers papers--aligned" role="list">
+        <li class="paper has-thumb" id="chopra2026sflnet">
+          <img class="thumb" src="assets/img/research/pub-chopra2026sflnet.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Tau-PET SUVR maps in coronal and axial views: two SFL-Net variants synthesized from MRI (SFL-Net† and SFL-Net⊙†) beside the ground truth (GT), which shows stronger red high-uptake regions.">
+          <div>
+            <h3 class="paper__title">SFL-Net: Source-Factorized Latent Representation Learning for Multi-Contrast MRI to Tau-PET Synthesis</h3>
+            <p class="paper__authors">Chopra, A., Neher, C.†, <span class="me">Ren, T.</span>†, Heras&nbsp;Rivera, J., Jahanian, H., Kurt, M.</p>
+            <p class="paper__venue">arXiv preprint, 2026</p>
+            <ul class="links links--sm" role="list">
+              <li><a href="https://arxiv.org/abs/2602.22545">arXiv<span class="visually-hidden">: SFL-Net</span></a></li>
+            </ul>
+          </div>
         </li>
         <li class="paper" id="heras2024ensemble">
           <h3 class="paper__title">An Ensemble Approach for Brain Tumor Segmentation and Synthesis</h3>
@@ -271,11 +309,16 @@
         <p class="meta">2 papers</p>
       </div>
       <!-- WORKING PAPERS: newest first. When one is published, move its <li class="paper"> to the right list above. -->
-      <ol class="papers" role="list">
-        <li class="paper" id="wp2026localbrainage">
-          <h3 class="paper__title">Local Brain Age Attributions Reveal Region-Specific Associations with Cognition Function in the ADNI Cohort</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span>, Kurt, M., et al.</p>
-          <p class="paper__venue">Working paper, 2026</p>
+      <ol class="papers papers--aligned" role="list">
+        <li class="paper has-thumb" id="wp2026localbrainage">
+          <img class="thumb" src="assets/img/research/pub-wp2026localbrainage.webp" width="419" height="314" loading="lazy" decoding="async"
+               alt="Sagittal brain map labeled ‘Regional Brain Age’, with brain regions colored by Shapley value from -1 (dark blue) to 1 (dark red).">
+          <div>
+            <h3 class="paper__title">Local Brain Age Attributions Reveal Region-Specific Associations with Cognition Function in the ADNI Cohort</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span>, Kurt, M., et al.</p>
+            <p class="paper__venue">Working paper, 2026</p>
+            <p class="paper__credit">Image from my research statement.</p>
+          </div>
         </li>
         <li class="paper" id="wp2026beyondmae">
           <h3 class="paper__title">Beyond MAE: Rethinking How We Systematically Evaluate Brain Age Models</h3>
@@ -291,16 +334,20 @@
         <p class="meta">2 theses <span aria-hidden="true">·</span> Lehigh University</p>
       </div>
       <!-- THESES: newest first (venue line "Ph.D. dissertation, Department, University, Year"). -->
-      <ol class="papers" role="list">
+      <ol class="papers papers--aligned" role="list">
         <li class="paper" id="ren2022phd">
           <h3 class="paper__title">Mechanoregulation Modeling of Bone Fracture Healing in the Tibia from the Perspective of Computational Models and Image Analysis</h3>
           <p class="paper__authors"><span class="me">Ren, T.</span></p>
           <p class="paper__venue">Ph.D. dissertation, Mechanical Engineering and Mechanics, Lehigh University, 2022</p>
         </li>
-        <li class="paper" id="ren2018msthesis">
-          <h3 class="paper__title">Mechanoregulation Modeling of Bone Healing in Realistic Fracture Geometries</h3>
-          <p class="paper__authors"><span class="me">Ren, T.</span></p>
-          <p class="paper__venue">M.S. thesis, Mechanical Engineering and Mechanics, Lehigh University, 2018</p>
+        <li class="paper has-thumb" id="ren2018msthesis">
+          <img class="thumb" src="assets/img/research/pub-ren2018msthesis.webp" width="480" height="360" loading="lazy" decoding="async"
+               alt="Six idealized CAD models of tibial fractures in two rows, A. Simple and C. Complex: gray bone cylinders with fracture gaps and translucent pink callus.">
+          <div>
+            <h3 class="paper__title">Mechanoregulation Modeling of Bone Healing in Realistic Fracture Geometries</h3>
+            <p class="paper__authors"><span class="me">Ren, T.</span></p>
+            <p class="paper__venue">M.S. thesis, Mechanical Engineering and Mechanics, Lehigh University, 2018</p>
+          </div>
         </li>
       </ol>
     </section>

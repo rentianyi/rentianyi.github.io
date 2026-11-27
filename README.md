@@ -5,7 +5,7 @@ It is plain HTML and one stylesheet. There is no build step, so any edit you com
 
 | File | What it is |
 |---|---|
-| `index.html` | Home page (photo, short bio, links, news, research thumbnails) |
+| `index.html` | Home page (photo, short bio, links, news, research gallery, selected papers) |
 | `research.html`, `publications.html`, `teaching.html` | The other pages |
 | `CV_tianyi.pdf` | The CV that the "CV" links open |
 | `assets/css/site.css` | All styling (you should not need to touch it) |
@@ -86,5 +86,10 @@ values (the left edge, top edge and width of the brain in the tractography file,
 - Keep the text short: one-line list items and short phrases rather than paragraphs.
 - Figures live in `assets/img/research/`. Every image needs an `alt="…"` description. A figure with a caption is
   `<figure class="figure"><img …><figcaption>Short caption.</figcaption></figure>`.
-  The small home-page thumbnails (`thumb-*.webp`) are crops of figures from the papers; each alt text names its source.
+  The home-page gallery tiles (`gallery-*.webp`) and the thumbnails on `publications.html` (`pub-*.webp`) are 4:3 crops of
+  figures from the papers and the research statement; keep new ones 4:3 so the tiles line up. Large figures also have an
+  800-pixel-wide copy (`…-800.webp`) that phones download instead (the `srcset` on the `<img>`).
+- Small text fixes were made to research-statement graphics on the site: "Delayed Aging" (was "Delay Aging") in
+  `brain-age.webp` and `counterfactual-aging.webp`; "Ages are predicted older/younger" (was "Age are", also in `pub-ren2026adc.webp`) and "brain age is 56."
+  (was "56,") in `brain-age.webp`. `stroke-agents.webp` is drawn from `Research_statementFigure_2_typofix.pdf`.
 - `site.css` begins with a list of every style ("component") and its class names, with a short HTML example above each one.

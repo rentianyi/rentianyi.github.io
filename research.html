@@ -66,20 +66,34 @@
     </header>
 
     <!-- ===== THRUST A ===== -->
+    <!-- Figures are numbered in page order (Fig. 1, 2, …); bullets point to them. -->
     <section class="section" id="a" aria-labelledby="a-title">
       <h2 class="section__title" id="a-title">Next-generation neuroimaging AI tools</h2>
       <p>Clinically-aware lesion segmentation, and brain age from structural MRI.</p>
 
       <h3 class="section__sub" id="a1">Lesion segmentation</h3>
       <ul class="list">
-        <li><b>Re-DiffiNet</b> (MIDL 2024, oral): +0.55% Dice, −16.28% HD95 vs. an optimized <span class="nowrap">U-Net</span> (BraTS 2023, 5-fold CV).</li>
-        <li><b>ISLES’24</b> (MICCAI 2024): 1st place with clinically informed CT preprocessing and <span class="nowrap">nnU-Net</span>; test Dice 28.5% vs. 26.3% for 2nd place.</li>
+        <li><b>Re-DiffiNet</b> (MIDL 2024, oral): +0.55% Dice, −16.28% HD95 vs. an optimized <span class="nowrap">U-Net</span> (BraTS 2023, 5-fold CV; <a href="#fig-2">Fig.&nbsp;2</a>).</li>
+        <li><b>ISLES’24</b> (MICCAI 2024): 1st place with clinically informed CT preprocessing and <span class="nowrap">nnU-Net</span>; test Dice 28.5% vs. 26.3% for 2nd place (<a href="#fig-1">Fig.&nbsp;1</a>).</li>
         <li><b>Low-resource settings</b>: transfer learning for BraTS-Africa gliomas (Dice 0.72 vs. 0.65); CT-only stroke prediction.</li>
       </ul>
-      <figure class="figure">
-        <img src="assets/img/research/isles24-top3.webp" width="1400" height="732" loading="lazy" decoding="async"
-             alt="Qualitative infarct predictions for three ISLES’24 test scans, one per row (best, median and worst cases). The columns are non-contrast CT, relative Tmax and relative CBF perfusion maps, the ground-truth final infarct in red on a diffusion MRI slice, and the predictions of the top three teams: Kurtlab (#1), AMC-Axolotls (#2) and Ninjas (#3). In the top row all three teams roughly match the frontal infarct; in the middle row Kurtlab’s prediction covers more of the posterior infarct; in the bottom row the ground truth is two tiny dots and no team predicts a lesion.">
-        <figcaption>ISLES’24 test cases; our team is Kurtlab (#1). Figure&nbsp;8 of the <a href="publications.html#isles2024consortium">ISLES’24 summary paper</a> (under review).</figcaption>
+      <figure class="figure figure--wide" id="fig-1">
+        <a class="figure__link" href="assets/img/research/isles24-top3.webp"><img src="assets/img/research/isles24-top3.webp" srcset="assets/img/research/isles24-top3-800.webp 800w, assets/img/research/isles24-top3.webp 1400w"
+             sizes="(min-width: 60rem) min(66rem, 100vw - 4rem), calc(100vw - 2rem)" width="1400" height="732" fetchpriority="high" decoding="async"
+             alt="Qualitative infarct predictions for three ISLES’24 test scans, one per row (best, median and worst cases). The columns are non-contrast CT, relative Tmax and relative CBF perfusion maps, the ground-truth final infarct in red on a diffusion MRI slice, and the predictions of the top three teams: Kurtlab (#1), AMC-Axolotls (#2) and Ninjas (#3). In the top row all three teams roughly match the frontal infarct; in the middle row Kurtlab’s prediction covers more of the posterior infarct; in the bottom row the ground truth is two tiny dots and no team predicts a lesion."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;1.</b> ISLES’24 test cases; our team is Kurtlab (#1). Figure&nbsp;8 of the <a href="publications.html#isles2024consortium">ISLES’24 summary paper</a> (under review).</figcaption>
+      </figure>
+      <figure class="figure figure--narrow" id="fig-2">
+        <a class="figure__link" href="assets/img/research/rediffinet-results.webp"><img src="assets/img/research/rediffinet-results.webp" srcset="assets/img/research/rediffinet-results-800.webp 800w, assets/img/research/rediffinet-results.webp 1400w"
+             sizes="(min-width: 36rem) 32rem, calc(100vw - 2rem)" width="1400" height="1477" loading="lazy" decoding="async"
+             alt="Grid comparing brain tumor segmentations on one axial MRI slice. The top row shows the four input contrasts: T1, T2, T1ce and Flair. The next three rows show the baseline U-Net prediction, the Re-DiffiNet prediction and the ground truth, each as yellow masks for whole tumor (WT), tumor core (TC) and enhancing tumor (ET), plus a color overlay of all three."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;2.</b> Baseline <span class="nowrap">U-Net</span> vs. Re-DiffiNet tumor segmentations. Figure&nbsp;2 of <a href="publications.html#ren2024rediffinet">Re-DiffiNet</a> (MIDL 2024).</figcaption>
+      </figure>
+      <figure class="figure" id="fig-3">
+        <a class="figure__link" href="assets/img/research/stroke-agents.webp"><img src="assets/img/research/stroke-agents.webp" srcset="assets/img/research/stroke-agents-800.webp 800w, assets/img/research/stroke-agents.webp 1600w"
+             sizes="(min-width: 54rem) 50rem, calc(100vw - 2rem)" width="1600" height="1243" loading="lazy" decoding="async"
+             alt="Proposed multi-agent framework for ischemic stroke. A Perfusion Agent reads CBF, CBV, MTT and Tmax maps to quantify core and penumbra. An Anatomical Agent reads non-contrast CT for early ischemic changes. A Vessel Agent reads an angiogram for large-vessel occlusions. They feed a Central VLM Agent, shown outlining a possible ischemic location in red on a diffusion MRI slice."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;3.</b> Proposed: perfusion, anatomy and vessel agents feed a central vision-language agent for stroke.</figcaption>
       </figure>
       <p class="meta">Papers:
         <a href="publications.html#ren2024rediffinet">Re-DiffiNet</a>,
@@ -92,9 +106,15 @@
 
       <h3 class="section__sub" id="a2">Brain age</h3>
       <ul class="list">
-        <li><b>ADC loss</b> (ISBI 2026): counters the regression-to-the-mean bias of brain-age models.</li>
+        <li><b>ADC loss</b> (ISBI 2026): counters the regression-to-the-mean bias of brain-age models (<a href="#fig-4">Fig.&nbsp;4b</a>).</li>
         <li>Preliminary: the brain-age gap in Alzheimer’s disease and MCI associates with cognition (MoCA, ADAS-Cog).</li>
       </ul>
+      <figure class="figure figure--medium" id="fig-4">
+        <a class="figure__link" href="assets/img/research/brain-age.webp"><img src="assets/img/research/brain-age.webp" srcset="assets/img/research/brain-age-800.webp 800w, assets/img/research/brain-age.webp 1200w"
+             sizes="(min-width: 41.5rem) 37.5rem, calc(100vw - 2rem)" width="1200" height="1830" loading="lazy" decoding="async"
+             alt="Four-panel brain-age figure. (a) Multi-level brain age: a scatter plot of bias-corrected predicted age against chronological age, and a regional map colored from delayed to accelerated aging for a subject whose chronological age is 52 but whose brain age is 56. (b) Systematic bias of a regression model: younger subjects are predicted older and older subjects younger. (c) Proposed: latent-space ordinality, where people aged 1, 21, 25 and 70 are encoded so the latent space keeps their age order. (d) Proposed: clinical validation, with cognitive-test illustrations linked to a sagittal regional brain-age map colored by Shapley value."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;4.</b> Brain age: (a) multi-level estimates, (b) regression bias; proposed: (c) ordinal latent space, (d) clinical validation.</figcaption>
+      </figure>
       <p class="meta">Papers:
         <a href="publications.html#ren2026adc">ADC loss</a>,
         <a href="publications.html#wp2026localbrainage">local brain-age attributions</a>,
@@ -108,14 +128,20 @@
 
       <h3 class="section__sub" id="b1">Explaining segmentation</h3>
       <ul class="list">
-        <li><b>Contrast-level Shapley values</b> (XAI 2025): T1c and T2-FLAIR matter most, matching clinical reasoning.</li>
-        <li><b>Agreement and uncertainty</b> (ISBI 2026): ranking variance across folds goes with lower Dice <span class="nowrap">(r −0.35 to −0.60)</span>.</li>
+        <li><b>Contrast-level Shapley values</b> (XAI 2025): T1c and T2-FLAIR matter most, matching clinical reasoning (<a href="#fig-5">Fig.&nbsp;5</a>).</li>
+        <li><b>Agreement and uncertainty</b> (ISBI 2026): ranking variance across folds goes with lower Dice <span class="nowrap">(r −0.35 to −0.60;</span> <a href="#fig-6">Fig.&nbsp;6</a>).</li>
         <li><b>Frequentist uncertainty intervals</b> (MIDL 2026): moderate agreement with clinical annotators (Kendall’s τ&nbsp;=&nbsp;0.467, p&nbsp;=&nbsp;0.015).</li>
       </ul>
-      <figure class="figure">
-        <img src="assets/img/research/xai2025-shapley-violins.webp" width="1400" height="538" loading="lazy" decoding="async"
-             alt="Two violin plots of contrast-level Shapley values computed from the Dice score, one violin per cross-validation fold for each MRI contrast: t1c, t1n, t2f and t2w. Panel (a), U-Net: t1c and t2f have the highest values, mostly 0.2 to 0.4, while t1n and t2w stay near 0.0 to 0.15. Panel (b), Swin-UNETR: values are spread more evenly across the four contrasts, roughly 0.1 to 0.3.">
-        <figcaption>Contrast-level Shapley values per fold: (a) <span class="nowrap">U-Net</span>, (b) <span class="nowrap">Swin-UNETR</span>. Figure&nbsp;3 of <a href="publications.html#ren2025xai">Here Comes the Explanation</a> (XAI 2025).</figcaption>
+      <figure class="figure figure--wide" id="fig-5">
+        <a class="figure__link" href="assets/img/research/xai2025-shapley-violins.webp"><img src="assets/img/research/xai2025-shapley-violins.webp" srcset="assets/img/research/xai2025-shapley-violins-800.webp 800w, assets/img/research/xai2025-shapley-violins.webp 1400w"
+             sizes="(min-width: 60rem) min(66rem, 100vw - 4rem), calc(100vw - 2rem)" width="1400" height="538" loading="lazy" decoding="async"
+             alt="Two violin plots of contrast-level Shapley values computed from the Dice score, one violin per cross-validation fold for each MRI contrast: t1c, t1n, t2f and t2w. Panel (a), U-Net: t1c and t2f have the highest values, mostly 0.2 to 0.4, while t1n and t2w stay near 0.0 to 0.15. Panel (b), Swin-UNETR: values are spread more evenly across the four contrasts, roughly 0.1 to 0.3."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;5.</b> Contrast-level Shapley values per fold: (a) <span class="nowrap">U-Net</span>, (b) <span class="nowrap">Swin-UNETR</span>. Figure&nbsp;3 of <a href="publications.html#ren2025xai">Here Comes the Explanation</a> (XAI 2025).</figcaption>
+      </figure>
+      <figure class="figure figure--native" id="fig-6">
+        <a class="figure__link" href="assets/img/research/shapley-agreement-pipeline.webp"><img src="assets/img/research/shapley-agreement-pipeline.webp" width="744" height="518" loading="lazy" decoding="async"
+             alt="Pipeline diagram. Four MRI contrasts of a brain tumor (t1c, t1n, t2f, t2w) lead to a bar chart of Shapley values, one bar per contrast. The values become Shapley rankings, here t1n = 1, t2f = 2, t1c = 3 and t2w = 4. The rankings give two metrics, agreement with the clinical protocol ranking and uncertainty between model-iteration rankings, which lead to a clinician icon labeled ‘Clinician understanding of model decision making and performance’."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;6.</b> Shapley values become contrast rankings, scored for agreement and uncertainty. Figure&nbsp;1 of <a href="publications.html#ren2026shapley">Shapley agreement &amp; uncertainty</a> (ISBI 2026).</figcaption>
       </figure>
       <p class="meta">Papers:
         <a href="publications.html#ren2025xai">XAI 2025</a>,
@@ -130,24 +156,36 @@
 
       <h3 class="section__sub" id="c1">Forecasting brain-aging trajectories</h3>
       <ul class="list">
-        <li>Counterfactual models: an individual brain under accelerated aging or early Alzheimer’s disease.</li>
-        <li><b><span class="nowrap">SFL-Net</span></b> (preprint): tau-PET from MRI; lowest PET error among capacity-matched models <span class="nowrap">(MAE 0.104)</span>.</li>
+        <li>Counterfactual models: an individual brain under accelerated aging or early Alzheimer’s disease (<a href="#fig-7">Fig.&nbsp;7</a>).</li>
+        <li><b><span class="nowrap">SFL-Net</span></b> (preprint): tau-PET from MRI; lowest PET error among capacity-matched models <span class="nowrap">(MAE 0.104;</span> <a href="#fig-8">Fig.&nbsp;8</a>).</li>
       </ul>
-      <figure class="figure figure--narrow">
-        <img src="assets/img/research/sflnet-tau-synthesis.webp" width="621" height="524" loading="lazy" decoding="async"
-             alt="Tau-PET SUVR maps for one subject in sagittal, coronal and axial views, colored from dark blue (0) to dark red (about 2.8 SUVR). The first two columns are synthesized from MRI by two SFL-Net variants; the third is the ground-truth tau-PET, which shows red high-uptake regions in the temporal lobes and deep gray matter that the synthesized maps show only weakly.">
-        <figcaption>Synthesized vs. true tau-PET. Detail of Figure&nbsp;2 of <a href="publications.html#chopra2026sflnet"><span class="nowrap">SFL-Net</span></a> (arXiv 2026).</figcaption>
+      <figure class="figure" id="fig-7">
+        <a class="figure__link" href="assets/img/research/counterfactual-aging.webp"><img src="assets/img/research/counterfactual-aging.webp" width="1058" height="415" loading="lazy" decoding="async"
+             alt="Two panels. Left: a regional brain-age map on an axial brain slice, colored from delayed aging (blue) to accelerated aging (red), labeled ‘Brain age is 56, Chronological Age is 52’. Right: two axial T1-weighted MRI slices labeled Age 52 and Age 55; the Age 55 image has larger ventricles."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;7.</b> Proposed: counterfactual aging, from a regional brain-age map to the brain at age 52 and age 55.</figcaption>
+      </figure>
+      <figure class="figure figure--narrow" id="fig-8">
+        <a class="figure__link" href="assets/img/research/sflnet-tau-synthesis.webp"><img src="assets/img/research/sflnet-tau-synthesis.webp" width="621" height="524" loading="lazy" decoding="async"
+             alt="Tau-PET SUVR maps for one subject in sagittal, coronal and axial views, colored from dark blue (0) to dark red (about 2.8 SUVR). The first two columns are synthesized from MRI by two SFL-Net variants and are labeled Braak Stage 1 and Stage 2; the third, labeled Stage 3, is the ground-truth tau-PET, which shows red high-uptake regions in the temporal lobes and deep gray matter that the synthesized maps show only weakly."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;8.</b> Synthesized vs. true tau-PET (Braak stage above each map). Detail of Figure&nbsp;2 of <a href="publications.html#chopra2026sflnet"><span class="nowrap">SFL-Net</span></a> (arXiv 2026).</figcaption>
       </figure>
 
       <h3 class="section__sub" id="c2">Natural-language explanations</h3>
       <ul class="list">
         <li>Goal: radiologist-style explanations, e.g. “hyperintense rim on <span class="nowrap">T2-weighted</span> MRI consistent with edema.”</li>
-        <li><b>BTReport</b> (MIDL 2026): tumor reports from 22 features; 21 are common in clinical reports, 11 predict survival.</li>
+        <li><b>BTReport</b> (MIDL 2026): tumor reports from 22 features; 21 are common in clinical reports, 11 predict survival (<a href="#fig-9">Figs.&nbsp;9</a>–<a href="#fig-10">10</a>).</li>
       </ul>
-      <figure class="figure figure--narrow">
-        <img src="assets/img/research/btreport-overview.webp" width="1400" height="990" loading="lazy" decoding="async"
-             alt="BTReport pipeline in four panels on a black background: a glioma segmentation with patient metadata, a midline-shift measurement comparing the ideal and shifted midlines, VASARI features on an atlas parcellation, and an LLM that combines prompting with these clinical features. Below each panel are the extracted values, and a final box shows the generated findings, describing a solitary, markedly enhancing lesion with a 10 mm right-to-left midline shift.">
-        <figcaption>BTReport overview. Figure&nbsp;1 of Heras Rivera, Chen, Ren et al., <a href="publications.html#heras2026btreport">BTReport</a> (MIDL 2026).</figcaption>
+      <figure class="figure figure--black" id="fig-9">
+        <a class="figure__link" href="assets/img/research/btreport-overview.webp"><img src="assets/img/research/btreport-overview.webp" srcset="assets/img/research/btreport-overview-800.webp 800w, assets/img/research/btreport-overview.webp 1400w"
+             sizes="(min-width: 54rem) 50rem, calc(100vw - 2rem)" width="1400" height="990" loading="lazy" decoding="async"
+             alt="BTReport pipeline in four panels on a black background: a glioma segmentation with patient metadata, a midline-shift measurement comparing the ideal and shifted midlines, VASARI features on an atlas parcellation, and an LLM that combines prompting with these clinical features. Below each panel are the extracted values, and a final box shows the generated findings, describing a solitary, markedly enhancing lesion with a 10 mm right-to-left midline shift."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;9.</b> BTReport: imaging features prompt an LLM to write the findings. Figure&nbsp;1 of <a href="publications.html#heras2026btreport">BTReport</a> (MIDL 2026).</figcaption>
+      </figure>
+      <figure class="figure figure--wide" id="fig-10">
+        <a class="figure__link" href="assets/img/research/btreport-midline-shift.webp"><img src="assets/img/research/btreport-midline-shift.webp" srcset="assets/img/research/btreport-midline-shift-800.webp 800w, assets/img/research/btreport-midline-shift.webp 1400w"
+             sizes="(min-width: 60rem) min(66rem, 100vw - 4rem), calc(100vw - 2rem)" width="1400" height="371" loading="lazy" decoding="async"
+             alt="Four-step pipeline on a peach background titled ‘3D Midline Shift Estimation via Atlas-based Segmentation’. Step 1: the patient’s axial contrast-enhanced MRI with a ring-enhancing tumor. Step 2: the MNI152 atlas registered to the scan, with the tumor region shaded pink. Step 3: the atlas midline (red) carried onto the atlas and the patient scan. Step 4: the ideal midline (green) drawn between the anterior and posterior falx points, and a color-coded shift map with a maximum of −10.0 mm."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;10.</b> Atlas-based 3D midline-shift estimation. Figure&nbsp;2 of <a href="publications.html#heras2026btreport">BTReport</a> (MIDL 2026).</figcaption>
       </figure>
       <p class="meta">Papers:
         <a href="publications.html#chopra2026sflnet"><span class="nowrap">SFL-Net</span></a>,
@@ -159,10 +197,15 @@
       <h2 class="section__title" id="earlier-title">Earlier work: fracture-healing biomechanics</h2>
       <p>M.S. and Ph.D. at Lehigh University with <a href="https://engineering.lehigh.edu/faculty/hannah-dailey">Prof.&nbsp;Hannah Dailey</a>.</p>
       <ul class="list">
-        <li>Mechanoregulation models: torsional instability delayed healing ~15 days (wedge, complex) vs. ~1 week (simple).</li>
+        <li>Mechanoregulation models: torsional instability delayed healing ~15 days (wedge, complex) vs. ~1 week (simple; <a href="#fig-11">Fig.&nbsp;11</a>).</li>
         <li>Radiodensity profilometry: cortex beside the callus lost 23% density in early healing (26 sheep).</li>
         <li>Virtual torsion tests correlated strongly with measured rigidity (R²&nbsp;≥&nbsp;0.63).</li>
       </ul>
+      <figure class="figure figure--small" id="fig-11">
+        <a class="figure__link" href="assets/img/research/thesis-fracture-geometries.webp"><img src="assets/img/research/thesis-fracture-geometries.webp" width="900" height="1170" loading="lazy" decoding="async"
+             alt="Three-by-three table of idealized CAD models of tibial fractures. Rows are fracture types A. Simple, B. Wedge and C. Complex; columns are groups 1, 2 and 3. Each cell shows a gray cylindrical bone segment with the fracture gaps cut through it and a translucent pink callus around the fracture."><span class="visually-hidden"> (open full size)</span></a>
+        <figcaption><b>Fig.&nbsp;11.</b> Idealized CAD models of nine tibial fractures: three types × three groups. Figure&nbsp;2 of my <a href="publications.html#ren2018msthesis">M.S. thesis</a> (Lehigh 2018).</figcaption>
+      </figure>
       <p class="meta">Papers:
         <a href="publications.html#ren2020mechanoregulation">BMMB 2020</a>,
         <a href="publications.html#ren2021callus"><span class="nowrap">J Biomech 2021</span></a>,

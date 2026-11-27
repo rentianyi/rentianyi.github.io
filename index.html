@@ -135,11 +135,85 @@
     <!-- ===== RESEARCH ===== -->
     <section class="section" aria-labelledby="research-title">
       <h2 class="section__title" id="research-title">Research</h2>
-      <ul class="thumbs" role="list">
-        <li><a href="research.html#a"><img src="assets/img/research/thumb-a-isles24-kurtlab.webp" width="600" height="519" loading="lazy" decoding="async" alt=""><span>Lesion segmentation &amp; brain age</span></a></li>
-        <li><a href="research.html#b"><img src="assets/img/research/thumb-b-xai2025-gradcam.webp" width="600" height="451" loading="lazy" decoding="async" alt=""><span>Trustworthy, explainable AI</span></a></li>
-        <li><a href="research.html#c"><img src="assets/img/research/thumb-c-sflnet-tau-pet.webp" width="600" height="496" loading="lazy" decoding="async" alt=""><span>Responsible generative AI</span></a></li>
+      <!-- GALLERY: one <li> per tile. Images are 4:3 (assets/img/research/gallery-*.webp); keep each label to five words or fewer. -->
+      <ul class="gallery" role="list">
+        <li><a class="gallery__item" href="research.html#a1"><span class="gallery__label">Stroke lesion segmentation</span>
+          <img src="assets/img/research/gallery-isles24.webp" width="640" height="480" decoding="async"
+               alt="ISLES’24 perfusion maps, ground-truth infarct and Kurtlab’s prediction"></a></li>
+        <li><a class="gallery__item" href="research.html#a2"><span class="gallery__label">Regional brain age</span>
+          <img src="assets/img/research/gallery-brain-age.webp" width="640" height="480" decoding="async"
+               alt="Sagittal brain map colored by regional brain-age Shapley value"></a></li>
+        <li><a class="gallery__item" href="research.html#b1"><span class="gallery__label">Explaining segmentation</span>
+          <img src="assets/img/research/gallery-explainability.webp" width="640" height="480" decoding="async"
+               alt="Tumor MRI contrasts, their Shapley values and contrast rankings"></a></li>
+        <li><a class="gallery__item" href="research.html#c1"><span class="gallery__label">Counterfactual aging (proposed)</span>
+          <img src="assets/img/research/gallery-counterfactual-aging.webp" width="512" height="384" loading="lazy" decoding="async"
+               alt="Brain MRI at age 52 and at age 55"></a></li>
+        <li><a class="gallery__item" href="research.html#c2"><span class="gallery__label">Radiology report generation</span>
+          <img src="assets/img/research/gallery-btreport.webp" width="640" height="480" loading="lazy" decoding="async"
+               alt="BTReport: tumor features prompt an LLM to write a report"></a></li>
+        <li><a class="gallery__item" href="research.html#earlier"><span class="gallery__label">Fracture-healing biomechanics</span>
+          <img src="assets/img/research/gallery-fracture-models.webp" width="640" height="480" loading="lazy" decoding="async"
+               alt="Idealized CAD models of simple and wedge tibial fractures"></a></li>
       </ul>
+      <p class="meta">Figures from my papers and research statement; sources on the <a href="research.html">Research</a> page.</p>
+    </section>
+
+    <!-- ===== SELECTED PAPERS ===== -->
+    <section class="section" aria-labelledby="papers-title">
+      <div class="section__head">
+        <h2 class="section__title" id="papers-title">Selected papers</h2>
+        <a href="publications.html">All publications <span aria-hidden="true">→</span></a>
+      </div>
+      <!-- SELECTED PAPERS: copy the title, authors, venue and links from publications.html (text only: the gallery above carries the figures). -->
+      <ol class="papers" role="list">
+        <li class="paper">
+          <h3 class="paper__title">How We Won the ISLES’24 Challenge by Preprocessing</h3>
+          <p class="paper__authors"><span class="me">Ren, T.</span>*, Heras&nbsp;Rivera, J.*, Oswal, H.*, Pan, Y., Henry, W., Walters, S., Kurt, M.</p>
+          <p class="paper__venue">Stroke Workshop, MICCAI 2024 <span aria-hidden="true">·</span> <strong>ISLES’24 1st place</strong></p>
+          <ul class="links links--sm" role="list">
+            <li><a href="https://arxiv.org/abs/2505.18424">arXiv<span class="visually-hidden">: How We Won the ISLES’24 Challenge</span></a></li>
+            <li><a href="https://github.com/KurtLabUW/ISLES2024">Code<span class="visually-hidden">: How We Won the ISLES’24 Challenge</span></a></li>
+          </ul>
+        </li>
+        <li class="paper">
+          <h3 class="paper__title">Re-DiffiNet: Modeling discrepancies loss in tumor segmentation using diffusion models</h3>
+          <p class="paper__authors"><span class="me">Ren, T.</span>*, Sharma, A.*, Heras&nbsp;Rivera, J., Rebala, H., Honey, E., Chopra, A., Ruzevick, J., Kurt, M.</p>
+          <p class="paper__venue">Medical Imaging with Deep Learning (MIDL), 2024 <span aria-hidden="true">·</span> <span class="nowrap">PMLR 250:1257–1266</span> <span aria-hidden="true">·</span> <strong>Oral</strong></p>
+          <ul class="links links--sm" role="list">
+            <li><a href="https://arxiv.org/abs/2402.07354">arXiv<span class="visually-hidden">: Re-DiffiNet</span></a></li>
+            <li><a href="https://github.com/KurtLabUW/Re-DiffiNet">Code<span class="visually-hidden">: Re-DiffiNet</span></a></li>
+          </ul>
+        </li>
+        <li class="paper">
+          <h3 class="paper__title">Here Comes the Explanation: A Shapley Perspective on Multi-contrast Medical Image Segmentation</h3>
+          <p class="paper__authors"><span class="me">Ren, T.</span>, Heras&nbsp;Rivera, J., Oswal, H., Pan, Y., Chopra, A., Ruzevick, J., Kurt, M.</p>
+          <p class="paper__venue">World Conference on eXplainable Artificial Intelligence (XAI), 2025</p>
+          <ul class="links links--sm" role="list">
+            <li><a href="https://arxiv.org/abs/2504.04645">arXiv<span class="visually-hidden">: Here Comes the Explanation</span></a></li>
+          </ul>
+        </li>
+        <li class="paper">
+          <h3 class="paper__title">Clinical Interpretability of Deep Learning Segmentation Through Shapley-Derived Agreement and Uncertainty Metrics</h3>
+          <p class="paper__authors"><span class="me">Ren, T.</span>*, Low, D.*, Jaengprajak, P., Heras&nbsp;Rivera, J., Ruzevick, J., Kurt, M.</p>
+          <p class="paper__venue">IEEE International Symposium on Biomedical Imaging (ISBI), 2026</p>
+          <ul class="links links--sm" role="list">
+            <li><a href="https://arxiv.org/abs/2512.07224">arXiv<span class="visually-hidden">: Clinical Interpretability of Deep Learning Segmentation</span></a></li>
+          </ul>
+        </li>
+        <li class="paper">
+          <h3 class="paper__title">BTReport: A Framework for Brain Tumor Radiology Report Generation with Clinically Relevant Features</h3>
+          <p class="paper__authors">Heras&nbsp;Rivera, J.*, Chen, D.*, <span class="me">Ren, T.</span>, Low, D., Ruzevick, J., Ben&nbsp;Abacha, A., Santamaria-Pang, A., Kurt, M.</p>
+          <p class="paper__venue">Medical Imaging with Deep Learning (MIDL), 2026</p>
+          <ul class="links links--sm" role="list">
+            <li><a href="https://openreview.net/forum?id=ldnKG4OjD1">OpenReview<span class="visually-hidden">: BTReport</span></a></li>
+            <li><a href="https://proceedings.mlr.press/v315/heras-rivera26a.html">PMLR<span class="visually-hidden">: BTReport</span></a></li>
+            <li><a href="https://arxiv.org/abs/2602.16006">arXiv<span class="visually-hidden">: BTReport</span></a></li>
+            <li><a href="https://github.com/KurtLabUW/BTReport">Code<span class="visually-hidden">: BTReport</span></a></li>
+          </ul>
+        </li>
+      </ol>
+      <p class="meta">* Equal contribution.</p>
     </section>
   </main>
 

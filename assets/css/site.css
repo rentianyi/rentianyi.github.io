@@ -25,15 +25,21 @@
    8  Sections ........ .section .section__head .section__title .section__sub
                         .list (bullets)
    9  News ............ .news (li > time + text)
-   10 Thumbnails ...... .thumbs (a row of figure thumbnails with one-line labels)
+   10 Gallery ......... .gallery .gallery__item .gallery__label (4:3 image
+                        tiles, each a link with a one-line label)
    11 Papers, entries . .papers/.paper .paper__title .paper__authors
-                        .paper__venue .entries/.entry .entry__title
-                        .entry__meta .has-thumb .thumb
-   12 Figures ......... .figure .figure--narrow .figures (two up)
+                        .paper__venue .paper__credit .entries/.entry
+                        .entry__title .entry__meta
+                        .has-thumb .thumb (paper with a 4:3 thumbnail)
+                        .papers--aligned (all titles start at the same x)
+   12 Figures ......... .figure .figure--small .figure--narrow .figure--medium
+                        .figure--wide .figure--black .figures (two up)
    13 Site footer ..... .site-footer .site-footer__inner
    14 Motion, forced colours, more contrast, print
-   Breakpoints: 40rem (640px) tablet, one-line header · 46rem (736px) roomier bands ·
-   72rem (1152px) the home artwork moves beside the intro.
+   Breakpoints: 22rem (352px) two-up gallery · 40rem (640px) tablet, one-line header,
+   two-up figures, thumbnails in their own column · 46rem (736px) roomier bands ·
+   60rem (960px) three-up gallery, wide figures · 72rem (1152px) the home artwork moves
+   beside the intro.
    ========================================================================== */
 
 /* ---------- 1. Tokens ---------------------------------------------------- */
@@ -68,8 +74,8 @@
   --link: #1a4a96;          /* 8.5:1 */
   --link-hover: #0f2f66;
   --focus: #1a4a96;
-  --card-line: #dfe2e6;     /* outline of a figure */
-  --card-pad: 0;            /* figures sit straight on white */
+  --card-line: #dfe2e6;     /* outline of a figure card */
+  --card-pad: 0.5rem;       /* figures sit on a white card, in both schemes */
   --selection: #d6e4ff;
 
   /* Black bands (header, first block of each page, footer): same in both schemes.
@@ -109,10 +115,12 @@
     --link: #8db7ff;        /* 9.1:1 */
     --link-hover: #c2d8ff;
     --focus: #8db7ff;
-    --card-line: #ffffff;
-    --card-pad: 0.5rem;     /* white-background figures get a white card */
+    --card-line: #3a3f47;
     --selection: #2b4a7a;
   }
+  /* Figures keep their white card, toned down so it does not glare on the dark page
+     (figures drawn on black are left as they are) */
+  .figure:not(.figure--black) img, .gallery__item img, .thumb { filter: brightness(0.86) contrast(1.05); }
 }
 
 /* Inside a black band everything reads the band palette (screen only) */
@@ -215,7 +223,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 .meta { font-size: var(--fs-sm); line-height: 1.5; color: var(--text-3); }
 .nowrap { white-space: nowrap; }
 /* The owner's name in an author list */
-.me { font-weight: 600; color: var(--text); }
+.me { font-weight: 600; color: var(--text); white-space: nowrap; }
 
 /* A row of links separated by " · " (the dots are CSS, hidden from screen readers):
    <ul class="links" role="list"><li><a href="…">Google Scholar</a></li><li><a href="…">CV (PDF)</a></li></ul>
@@ -570,32 +578,60 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   .news > li { grid-template-columns: 6rem minmax(0, 1fr); }
 }
 
-/* ---------- 10. Thumbnail row -------------------------------------------- */
-/* <ul class="thumbs" role="list"><li><a href="research.html#a"><img src="…" width="600" height="519" alt="…"><span>Lesion segmentation</span></a></li>…</ul>
-   Phones: thumbnail beside its label. From 40rem: three across, label below. */
-.thumbs { list-style: none; display: grid; gap: 1rem; }
-.thumbs a {
+/* ---------- 10. Gallery ------------------------------------------------- */
+/* <ul class="gallery" role="list">
+     <li><a class="gallery__item" href="research.html#a1">
+       <span class="gallery__label">Stroke lesion segmentation</span>
+       <img src="assets/img/research/gallery-isles24.webp" width="640" height="480" loading="lazy" decoding="async" alt="…">
+     </a></li>
+   </ul>
+   Images are 4:3 and drawn on white (a black-padded one fills its tile). The label comes first in the
+   markup so it starts the link's name; it shows under the image. Keep labels to five words or fewer
+   and the alt text to one short phrase (the full description is on the figure it links to).
+   Two columns from 22rem (352px; one on the narrowest phones), three from 60rem (960px). */
+.gallery {
+  list-style: none;
   display: grid;
-  grid-template-columns: 7rem minmax(0, 1fr);
-  column-gap: 1rem;
-  align-items: center;
-  font-size: var(--fs-ui);
-  line-height: 1.45;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
 }
-.thumbs img {
+.gallery__item {
+  display: flex;
+  flex-direction: column-reverse;     /* image on top, label below */
+  gap: 0.5rem;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+.gallery__item img {
   width: 100%;
-  aspect-ratio: 6 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
-  padding: 0.25rem;
-  background: #fff;                 /* the figures are drawn on white */
+  background: #fff;
   border: 1px solid var(--card-line);
-  border-radius: 4px;
+  border-radius: var(--radius);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
-.thumbs a:hover img { border-color: var(--link); }
-@media (min-width: 40rem) {
-  .thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
-  .thumbs a { display: block; }
-  .thumbs span { display: block; margin-top: 0.5rem; }
+.gallery__label {
+  font-size: var(--fs-ui);
+  line-height: 1.4;
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+.gallery__item:hover { text-decoration: none; }
+.gallery__item:hover img { border-color: var(--link); box-shadow: 0 2px 12px rgb(0 0 0 / 0.1); }
+.gallery__item:hover .gallery__label { color: var(--link-hover); text-decoration-thickness: 2px; }
+.gallery__item:focus-visible { outline-offset: 4px; border-radius: var(--radius); }
+.gallery + .meta { margin-top: 1rem; }
+@media (min-width: 22rem) {
+  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 0.75rem; }
+}
+@media (min-width: 35rem) {
+  .gallery { gap: 1.5rem 1.25rem; }
+}
+@media (min-width: 60rem) {
+  .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 
 /* ---------- 11. Papers and other entries -------------------------------- */
@@ -608,7 +644,13 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
      </li>
    </ol>
    Generic entry (course, grant, mentee): <li class="entry"><h3 class="entry__title">…</h3><p class="entry__meta">…</p></li>
-   With a small figure: add class "has-thumb" and put <img class="thumb" …> first, the text in a <div>. */
+   With a thumbnail (4:3 image, drawn on white): add class "has-thumb", put the image first and the text in a <div>:
+     <li class="paper has-thumb">
+       <img class="thumb" src="assets/img/research/pub-ren2024rediffinet.webp" width="480" height="360" loading="lazy" decoding="async" alt="…">
+       <div> h3.paper__title · p.paper__authors · p.paper__venue · ul.links
+         (optional, when the image comes from another paper) <p class="paper__credit">Image adapted from …</p></div>
+     </li>
+   The thumbnail is 104px wide on phones and 180px from 40rem, always on the left. */
 .papers, .entries { list-style: none; }
 .paper + .paper, .entry + .entry { margin-top: 1.25rem; }
 .paper__title, .entry__title {
@@ -630,28 +672,67 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
 .paper .links, .entry .links { margin-top: 0.15rem; font-size: var(--fs-ui); }
 .papers + .meta, .entries + .meta { margin-top: 1rem; }
 
+.paper__credit {
+  margin-top: 0.25rem;
+  font-size: var(--fs-xs);
+  line-height: 1.45;
+  color: var(--text-3);
+}
+
 .has-thumb {
   display: grid;
-  grid-template-columns: 5rem minmax(0, 1fr);
+  grid-template-columns: 6.5rem minmax(0, 1fr);
   column-gap: 1rem;
   align-items: start;
 }
+.has-thumb + .has-thumb { margin-top: 1.5rem; }
 .thumb {
   width: 100%;
-  aspect-ratio: 6 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: contain;
-  padding: 0.2rem;
+  margin-top: 0.25rem;              /* top edge level with the title's cap height */
   background: #fff;
   border: 1px solid var(--card-line);
   border-radius: 4px;
 }
 @media (min-width: 40rem) {
-  .has-thumb { grid-template-columns: 8rem minmax(0, 1fr); column-gap: 1.25rem; }
+  .has-thumb { grid-template-columns: 11.25rem minmax(0, 1fr); column-gap: 1.5rem; }
+}
+
+/* <ol class="papers papers--aligned">: every title starts at the same x (publications.html).
+   From 40rem the thumbnails form one left column and papers without one leave it empty
+   (11.25rem thumbnail + 1.5rem gap); on phones the thumbnail sits above its paper, so all
+   text keeps the full width. */
+.papers--aligned > .paper + .paper { margin-top: 1.5rem; }
+@media (max-width: 39.99rem) {
+  .papers--aligned > .paper + .has-thumb { margin-top: 2.25rem; }   /* the thumbnail clearly starts a new paper */
+  .papers--aligned > .has-thumb { display: block; }
+  .papers--aligned > .has-thumb .thumb { width: 11.25rem; margin: 0 0 0.625rem; }
+}
+@media (min-width: 40rem) {
+  .papers--aligned > .paper:not(.has-thumb) { padding-left: 12.75rem; }
 }
 
 /* ---------- 12. Figures -------------------------------------------------- */
-/* <figure class="figure"><img src="…" width="…" height="…" alt="…"><figcaption>Short caption.</figcaption></figure>
-   Research figures are drawn on white: in the dark scheme they sit on a white card. */
+/* <figure class="figure">
+     <img src="…" width="…" height="…" loading="lazy" decoding="async" alt="…">
+     <figcaption>One-line caption. Figure 2 of <a href="publications.html#ren2024rediffinet">Re-DiffiNet</a> (MIDL 2024).</figcaption>
+   </figure>
+   Every figure sits on a white card (toned down in the dark scheme). Modifiers:
+     .figure--small   at most 26rem (416px) wide, centred in the column (tall figures)
+     .figure--narrow  at most 32rem (512px) wide, centred
+     .figure--medium  at most 37.5rem (600px) wide, centred
+     .figure--native  at most the image's own 744px (plus card) wide, centred: small-lettered figures
+                      that must not be shrunk below their native size on desktop
+     .figure--wide    from 60rem (960px) breaks out of the text column, up to 66rem (1056px),
+                      for wide figures with small lettering; the caption stays in the column
+     .figure--black   the figure is drawn on black: the card is black too
+   Never let a figure grow wider than its image file. Large files can also offer a smaller copy:
+     <img src="x.webp" srcset="x-800.webp 800w, x.webp 1400w" sizes="(min-width: 54rem) 50rem, 100vw" …>
+   Two figures side by side from 40rem (stacked on phones):
+     <div class="figures"><figure class="figure">…</figure><figure class="figure">…</figure></div>
+   Each research figure is wrapped in <a class="figure__link" href="full-size file"> so phone readers can
+   open it full size; the link ends with <span class="visually-hidden"> (open full size)</span>. */
 .figure { margin-block: 1.25rem; }
 .figure img {
   width: 100%;
@@ -666,10 +747,29 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   line-height: 1.5;
   color: var(--text-3);
 }
+.figure--small, .figure--narrow, .figure--medium { margin-inline: auto; }
+.figure--small { max-width: 26rem; }
 .figure--narrow { max-width: 32rem; }
-/* Two figures side by side from 40rem: <div class="figures"><figure class="figure">…</figure>…</div> */
-.figures { display: grid; gap: 0 1.5rem; margin-block: 1.25rem; }
-.figures > .figure { margin-block: 0 1rem; }
+.figure--medium { max-width: 37.5rem; }
+.figure--native { margin-inline: auto; max-width: calc(744px + 2 * var(--card-pad) + 2px); }
+.figure__link { display: block; border-radius: 4px; }
+.figure__link:hover img { border-color: var(--text-3); }
+.figure--black img { background: #000; border-color: #000; }
+@media (min-width: 60rem) {
+  .figure--wide {
+    --wide: min(66rem, 100vw - 4rem);
+    width: var(--wide);
+    margin-inline: calc((100% - var(--wide)) / 2);
+  }
+  .figure--wide figcaption { max-width: var(--col); margin-inline: auto; }
+}
+.figures {
+  display: grid;
+  gap: 1.25rem 1.5rem;
+  align-items: start;
+  margin-block: 1.25rem;
+}
+.figures > .figure { margin-block: 0; }
 @media (min-width: 40rem) {
   .figures { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -726,6 +826,7 @@ a:hover { color: var(--link-hover); text-decoration-thickness: 2px; }
   .page > .band--dti { padding-right: var(--gutter); }
   .hero__photo { width: 8rem; }
   a { color: inherit; }
-  .paper, .entry, .news > li, .figure { break-inside: avoid; }
+  .paper, .entry, .news > li, .figure, .gallery > li { break-inside: avoid; }
+  .gallery__item img, .thumb, .figure img { box-shadow: none; }
   .section__title, .section__sub { break-after: avoid; }
 }
